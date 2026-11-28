@@ -3,14 +3,15 @@ from src.product import Product
 
 class Category:
     """Класс для отображения категорий"""
+
     name: str
     description: str
     products: list[Product]
 
     category_count = 0
-    product_count  = 0
+    product_count = 0
 
-    def __init__(self, name, description, products):
+    def __init__(self, name: str, description: str, products: list):
         """Метод для инициализации экземпляра класса Category"""
         self.name = name
         self.description = description

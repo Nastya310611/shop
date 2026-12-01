@@ -63,13 +63,3 @@ class Product:
                 self.__price = new_price
             return
         self.__price = new_price
-
-
-if __name__ == "__main__":
-    new_product1 = Product.new_product("Батончик", "Сладкие угощения", 65.5, 6)
-    print(new_product1.name)
-    print(new_product1.description)
-    print(new_product1.price)
-    print(new_product1.quantity)
-    new_product1.price = 6
-    print(new_product1.price)

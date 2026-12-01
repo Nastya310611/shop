@@ -11,7 +11,7 @@ class Product:
         """Метод для инициализации экземпляра класса Product"""
         self.name = name
         self.description = description
-        self.price = price
+        self.__price = price
         self.quantity = quantity
 
     def __str__(self):
@@ -19,3 +19,40 @@ class Product:
 
     def __repr__(self):
         return self.name
+
+    def __eq__(self, other):
+        if not isinstance(other, Product):
+            return False
+        return (
+            self.name == other.name
+            and self.description == other.description
+            and self.__price == other.price
+            and self.quantity == other.quantity
+        )
+
+    @classmethod
+    def new_product(cls, product_data: dict):
+        """Класс-метод для создания товара из словаря"""
+        name = product_data.get('name')
+        description = product_data.get('description')
+        price = product_data.get('price')
+        quantity = product_data.get('quantity')
+        return cls(name, description, price, quantity)
+
+    @property
+    def price(self):
+        return self.__price
+
+    @price.setter
+    def price(self, new_price: float):
+        if new_price <= 0:
+            print("Цена не должна быть нулевая или отрицательная")
+            return
+        if new_price < self.__price:
+            confirmation = input(
+                "Вы уверены, что хотите понизить цену? yes - y/ no - n"
+            )
+            if confirmation.lower() == "y":
+                self.__price = new_price
+            return
+        self.__price = new_price

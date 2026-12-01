@@ -53,8 +53,8 @@ def test_add_product(product, category):
 def test_products_str(category, product):
     """Тест вывода списка товаров в виде строки"""
     category.add_product(product)
-    expected_output = 'Aser, 50000.0 руб. Остаток: 2 шт.\n'
-    assert  str(category) == expected_output
+    expected_output = "Aser, 50000.0 руб. Остаток: 2 шт.\n"
+    assert str(category) == expected_output
 
 
 def test_empty_category_products(category):

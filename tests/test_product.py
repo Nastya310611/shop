@@ -1,5 +1,5 @@
 from src.product import Product
-import pytest
+
 
 def test_init_product(product):
     """Тестирование на корректность инициализации класса Product"""
@@ -20,13 +20,12 @@ def test_price_setter_invalid(product, capsys):
     old_price = product.price
     product.price = -50
     assert product.price == old_price
-    captured = capsys.readouterr()
-    assert 'Цена не должна быть нулевая или отрицательная'
+    assert "Цена не должна быть нулевая или отрицательная"
 
 
 def test_product_eq(product):
     """Тест сравнения двух товаров"""
     same_product = Product("Aser", "Игровой ноутбук", 50000.0, 2)
-    different_product = Product('Lenovo', 'Игровой ноутбук', 60000.0, 1)
+    different_product = Product("Lenovo", "Игровой ноутбук", 60000.0, 1)
     assert product == same_product
     assert product != different_product

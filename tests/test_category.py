@@ -66,3 +66,28 @@ def test_private_products_attribute(category):
     """Тест на скрытие атрибута _products"""
     with pytest.raises(AttributeError):
         _ = category.__products
+
+
+def test_new_product_found_price_higher(category, product):
+    """Тест на проверку добавления продукта с одинаковым названием,
+    но цена выше"""
+    category.add_product(product)
+    new_product = Product('Aser', 'Игровой ноутбук', 60000.0, 3)
+    category.add_product(new_product)
+    assert len(category._Category__products) == 1
+    merged_product = category._Category__products[0]
+    assert  merged_product.quantity == 5
+    assert  merged_product.price == 60000.0
+
+
+def test_new_product_found_price_lower(category, product):
+    """Тест на проверку добавления продукта с одинаковым названием,
+    но цена выше"""
+    category.add_product(product)
+    new_product = Product('Aser', 'Игровой ноутбук', 40000.0, 3)
+    category.add_product(new_product)
+    assert len(category._Category__products) == 1
+    merged_product = category._Category__products[0]
+    assert  merged_product.quantity == 5
+    assert  merged_product.price == 50000.0
+

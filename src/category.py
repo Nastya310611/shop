@@ -21,8 +21,14 @@ class Category:
         Category.product_count += len(products)
 
     def add_product(self, product):
-        self.__products.append(product)
         Category.product_count += 1
+        for existing_product in self.__products:
+            if existing_product.name == product.name:
+                existing_product.quantity += product.quantity
+                if product.price > existing_product.price:
+                    existing_product.price = product.price
+                return
+        self.__products.append(product)
 
     @property
     def products(self):

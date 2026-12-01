@@ -31,14 +31,12 @@ class Product:
         )
 
     @classmethod
-    def new_product(
-        cls,
-        name: str,
-        description: str,
-        price: float,
-        quantity: int,
-        product_list: list = None,
-    ):
+    def new_product(cls, product_data: dict, product_list: list = None):
+        """Класс-метод для создания товара из словаря"""
+        name = product_data.get('name')
+        description = product_data.get('description')
+        price = product_data.get('price')
+        quantity = product_data.get('quantity')
         if product_list:
             for product in product_list:
                 if product.name == name:

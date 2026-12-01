@@ -24,6 +24,15 @@ class Product:
         return self.name
 
 
+    def __eq__(self, other):
+        if not isinstance(other, Product):
+            return False
+        return (self.name == other.name and
+                self.description == other.description and
+                self.__price == other.price and
+                self.quantity == other.quantity)
+
+
     @classmethod
     def new_product(cls, name: str, description: str,
                  price: float, quantity: int, product_list: list = None):

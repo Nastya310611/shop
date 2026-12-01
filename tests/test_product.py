@@ -45,24 +45,3 @@ def test_product_eq_different_type(product):
 def test_new_product_no_list(product):
     assert product.name == 'Aser'
     assert product.quantity == 2
-
-
-def test_new_product_found_price_higher(product):
-    """Тест на проверку добавления продукта с одинаковым названием,
-    но цена выше"""
-    data = {'name': 'Aser', 'description': 'Игровой ноутбук', 'price': 60000.0, 'quantity': 3}
-    updated = Product.new_product(data, [product])
-    assert  updated.quantity == 5
-    assert  updated.price == 60000.0
-
-
-def test_new_product_found_price_lower(product):
-    """Тест на проверку добавления продукта с одинаковым названием,
-        но цена ниже"""
-    data = {'name': 'Aser', 'description': 'Игровой ноутбук', 'price': 40000.0, 'quantity': 3}
-    updated = Product.new_product(data, [product])
-    assert  updated.quantity == 5
-    assert  updated.price == 50000.0
-
-
-

@@ -65,7 +65,7 @@
             <a id="nextFileLink" class="nav" href="z_145eef247bfb46b6_product_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.17.5">coverage.py v7.17.5</a>,
-            created at 2026-12-01 20:57 +0300
+            created at 2026-12-07 18:47 +0300
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -117,10 +117,10 @@
     <p class="run"><span class="n"><a id="t35" href="#t35">35</a></span><span class="t">        <span class="key">return</span> <span class="nam">self</span><span class="op">.</span><span class="nam">__products</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t36" href="#t36">36</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t37" href="#t37">37</a></span><span class="t">    <span class="key">def</span> <span class="nam">__str__</span><span class="op">(</span><span class="nam">self</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t38" href="#t38">38</a></span><span class="t">        <span class="nam">products_str</span> <span class="op">=</span> <span class="str">&quot;&quot;</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t38" href="#t38">38</a></span><span class="t">        <span class="nam">total_quantity</span> <span class="op">=</span> <span class="num">0</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t39" href="#t39">39</a></span><span class="t">        <span class="key">for</span> <span class="nam">product</span> <span class="key">in</span> <span class="nam">self</span><span class="op">.</span><span class="nam">__products</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t40" href="#t40">40</a></span><span class="t">            <span class="nam">products_str</span> <span class="op">+=</span> <span class="fst">f&quot;</span><span class="op">{</span><span class="nam">product</span><span class="op">.</span><span class="nam">name</span><span class="op">}</span><span class="fst">, </span><span class="op">{</span><span class="nam">product</span><span class="op">.</span><span class="nam">price</span><span class="op">}</span><span class="fst"> &#1088;&#1091;&#1073;. &#1054;&#1089;&#1090;&#1072;&#1090;&#1086;&#1082;: </span><span class="op">{</span><span class="nam">product</span><span class="op">.</span><span class="nam">quantity</span><span class="op">}</span><span class="fst"> &#1096;&#1090;.\n</span><span class="fst">&quot;</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t41" href="#t41">41</a></span><span class="t">        <span class="key">return</span> <span class="nam">products_str</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t40" href="#t40">40</a></span><span class="t">            <span class="nam">total_quantity</span> <span class="op">+=</span> <span class="nam">product</span><span class="op">.</span><span class="nam">quantity</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t41" href="#t41">41</a></span><span class="t">        <span class="key">return</span> <span class="fst">f&quot;</span><span class="op">{</span><span class="nam">self</span><span class="op">.</span><span class="nam">name</span><span class="op">}</span><span class="fst">, </span><span class="op">{</span><span class="nam">total_quantity</span><span class="op">}</span><span class="fst"> &#1096;&#1090;.\n</span><span class="fst">&quot;</span>&nbsp;</span><span class="r"></span></p>
 </main>
 <footer>
     <div class="content">
@@ -130,7 +130,7 @@
             <a class="nav" href="z_145eef247bfb46b6_product_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.17.5">coverage.py v7.17.5</a>,
-            created at 2026-12-01 20:57 +0300
+            created at 2026-12-07 18:47 +0300
         </p>
     </div>
 </footer>

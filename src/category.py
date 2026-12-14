@@ -21,14 +21,16 @@ class Category:
         Category.product_count += len(products)
 
     def add_product(self, product):
-        Category.product_count += 1
-        for existing_product in self.__products:
-            if existing_product.name == product.name:
-                existing_product.quantity += product.quantity
-                if product.price > existing_product.price:
-                    existing_product.price = product.price
-                return
-        self.__products.append(product)
+        if isinstance(product, Product):
+            Category.product_count += 1
+            for existing_product in self.__products:
+                if existing_product.name == product.name:
+                    existing_product.quantity += product.quantity
+                    if product.price > existing_product.price:
+                        existing_product.price = product.price
+                    return
+            self.__products.append(product)
+        raise TypeError('В категорию можно добавлять только товары(Product)')
 
     @property
     def products(self):

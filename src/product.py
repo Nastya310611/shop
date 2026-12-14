@@ -31,9 +31,10 @@ class Product:
         )
 
     def __add__(self, other):
-        if type(other) is Product:
+        if type(self) is type(other):
             return self.__price * self.quantity + other.price * other.quantity
-        raise TypeError('Складывать можно только товары одного класса')
+        else:
+            raise TypeError('Складывать можно только товары одного класса')
 
     @classmethod
     def new_product(cls, product_data: dict):

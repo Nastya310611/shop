@@ -31,7 +31,8 @@ class Category:
                     return
             self.__products.append(product)
         else:
-            raise TypeError('В категорию можно добавлять только товары(Product)')
+            raise TypeError("В категорию можно "
+                            "добавлять только товары(Product)")
 
     @property
     def products(self):

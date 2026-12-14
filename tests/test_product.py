@@ -1,8 +1,6 @@
 import pytest
 
 from src.product import Product
-from src.smartfone import Smartphone
-from src.lawngrass import LawnGrass
 
 
 def test_init_product(product):
@@ -14,8 +12,8 @@ def test_init_product(product):
 
 
 def test_str_and_repr(product):
-    assert str(product) == 'Aser, 50000.0 руб. Остаток: 2 шт.'
-    assert repr(product) == 'Aser'
+    assert str(product) == "Aser, 50000.0 руб. Остаток: 2 шт."
+    assert repr(product) == "Aser"
 
 
 def test_price_setter_valid(product):
@@ -42,12 +40,12 @@ def test_product_eq(product):
 
 def test_product_eq_different_type(product):
     """Тест на сравнение двух товаров, случай неравенства"""
-    assert product != 'Не продукт'
+    assert product != "Не продукт"
     assert product != 123
 
 
 def test_new_product_no_list(product):
-    assert product.name == 'Aser'
+    assert product.name == "Aser"
     assert product.quantity == 2
 
 

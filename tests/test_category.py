@@ -74,24 +74,24 @@ def test_new_product_found_price_higher(category, product):
     """Тест на проверку добавления продукта с одинаковым названием,
     но цена выше"""
     category.add_product(product)
-    new_product = Product('Aser', 'Игровой ноутбук', 60000.0, 3)
+    new_product = Product("Aser", "Игровой ноутбук", 60000.0, 3)
     category.add_product(new_product)
     assert len(category._Category__products) == 1
     merged_product = category._Category__products[0]
-    assert  merged_product.quantity == 5
-    assert  merged_product.price == 60000.0
+    assert merged_product.quantity == 5
+    assert merged_product.price == 60000.0
 
 
 def test_new_product_found_price_lower(category, product):
     """Тест на проверку добавления продукта с одинаковым названием,
     но цена выше"""
     category.add_product(product)
-    new_product = Product('Aser', 'Игровой ноутбук', 40000.0, 3)
+    new_product = Product("Aser", "Игровой ноутбук", 40000.0, 3)
     category.add_product(new_product)
     assert len(category._Category__products) == 1
     merged_product = category._Category__products[0]
-    assert  merged_product.quantity == 5
-    assert  merged_product.price == 50000.0
+    assert merged_product.quantity == 5
+    assert merged_product.price == 50000.0
 
 
 def test_smartphone_is_product_subclass():
@@ -120,7 +120,7 @@ def test_add_lawngrass_to_category(category, lawngrass1):
     category.add_product(lawngrass1)
     assert len(category.products) == 1
     assert isinstance(category.products[0], LawnGrass)
-    assert category.products[0].country == 'Россия'
+    assert category.products[0].country == "Россия"
     assert category.products[0].germination_period == "7 дней"
     assert category.products[0].color == "Зеленый"
 
@@ -128,8 +128,4 @@ def test_add_lawngrass_to_category(category, lawngrass1):
 def test_add_non_product_raises_type_error(category):
     """Тест на добавление не товара с вызовом TypeError"""
     with pytest.raises(TypeError):
-        category.add_product('Note a product')
-
-
-
-
+        category.add_product("Note a product")

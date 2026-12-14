@@ -1,7 +1,9 @@
 import pytest
 
 from src.category import Category
+from src.lawngrass import LawnGrass
 from src.product import Product
+from src.smartfone import Smartphone
 
 
 def test_init_category(category):
@@ -90,4 +92,44 @@ def test_new_product_found_price_lower(category, product):
     merged_product = category._Category__products[0]
     assert  merged_product.quantity == 5
     assert  merged_product.price == 50000.0
+
+
+def test_smartphone_is_product_subclass():
+    """Проверка, является ли Smartphone наследником Product"""
+    assert issubclass(Smartphone, Product)
+
+
+def test_lawngrass_is_product_subclass():
+    """Проверка, является ли LawnGrass наследником Product"""
+    assert issubclass(LawnGrass, Product)
+
+
+def test_add_smartphone_to_category(category, smartphone1):
+    """Тест на добавление Smartphone в категорию"""
+    category.add_product(smartphone1)
+    assert len(category.products) == 1
+    assert isinstance(category.products[0], Smartphone)
+    assert category.products[0].efficiency == 95.5
+    assert category.products[0].model == "S23 Ultra"
+    assert category.products[0].memory == 256
+    assert category.products[0].color == "Серый"
+
+
+def test_add_lawngrass_to_category(category, lawngrass1):
+    """Тест на добавление LawnGrass в категорию"""
+    category.add_product(lawngrass1)
+    assert len(category.products) == 1
+    assert isinstance(category.products[0], LawnGrass)
+    assert category.products[0].country == 'Россия'
+    assert category.products[0].germination_period == "7 дней"
+    assert category.products[0].color == "Зеленый"
+
+
+def test_add_non_product_raises_type_error(category):
+    """Тест на добавление не товара с вызовом TypeError"""
+    with pytest.raises(TypeError):
+        category.add_product('Note a product')
+
+
+
 

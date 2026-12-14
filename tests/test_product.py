@@ -1,4 +1,8 @@
+import pytest
+
 from src.product import Product
+from src.smartfone import Smartphone
+from src.lawngrass import LawnGrass
 
 
 def test_init_product(product):
@@ -50,3 +54,31 @@ def test_new_product_no_list(product):
 def test_add(product, product_2):
     result = product + product_2
     assert result == 220000
+
+
+def test_add_two_products(smartphone1, smartphone2):
+    """Тест сложения двух Smartphone"""
+    assert smartphone1 + smartphone2 == 180000.0 * 5 + 210000.0 * 8
+
+
+def test_add_two_lawngrass(lawngrass1, lawngrass2):
+    """Тест на сложение двух LawnGrass"""
+    assert lawngrass1 + lawngrass2 == 500.0 * 20 + 450.0 * 15
+
+
+def test_add_smartphone_and_lawngrass_raises(smartphone1, lawngrass1):
+    """Тест на сложение двух разных категорий"""
+    with pytest.raises(TypeError):
+        smartphone1 + lawngrass1
+
+
+def test_add_product_and_smartphone_raises(product, smartphone1):
+    """Тест на сложение product и smartphone"""
+    with pytest.raises(TypeError):
+        product + smartphone1
+
+
+def test_add_product_and_lawngrass_raises(product, lawngrass1):
+    """Тест на сложение product и smartphone"""
+    with pytest.raises(TypeError):
+        product + lawngrass1

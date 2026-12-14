@@ -10,7 +10,7 @@ def test_init_product(product):
 
 
 def test_str_and_repr(product):
-    assert str(product) == 'Aser'
+    assert str(product) == 'Aser, 50000.0 руб. Остаток: 2 шт.'
     assert repr(product) == 'Aser'
 
 
@@ -45,3 +45,8 @@ def test_product_eq_different_type(product):
 def test_new_product_no_list(product):
     assert product.name == 'Aser'
     assert product.quantity == 2
+
+
+def test_add(product, product_2):
+    result = product + product_2
+    assert result == 220000

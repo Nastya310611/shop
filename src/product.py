@@ -15,7 +15,7 @@ class Product:
         self.quantity = quantity
 
     def __str__(self):
-        return self.name
+        return f'{self.name}, {self.__price} руб. Остаток: {self.quantity} шт.'
 
     def __repr__(self):
         return self.name
@@ -29,6 +29,10 @@ class Product:
             and self.__price == other.price
             and self.quantity == other.quantity
         )
+
+    def __add__(self, other):
+        return self.__price * self.quantity + other.price * other.quantity
+
 
     @classmethod
     def new_product(cls, product_data: dict):

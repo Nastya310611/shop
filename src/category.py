@@ -35,7 +35,7 @@ class Category:
         return self.__products
 
     def __str__(self):
-        products_str = ""
+        total_quantity = 0
         for product in self.__products:
-            products_str += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
-        return products_str
+            total_quantity += product.quantity
+        return f"{self.name}, {total_quantity} шт.\n"

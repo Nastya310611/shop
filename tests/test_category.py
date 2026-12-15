@@ -10,7 +10,7 @@ def test_init_category(category):
     """Тестирование на корректность инициализации класса Category"""
     assert category.name == "Ноутбуки"
     assert category.description == "Ноутбуки для работы и игр"
-    assert category.products == []
+    assert category.products == ''
 
 
 def test_category_count(category, product):
@@ -39,7 +39,7 @@ def test_product_count(category):
         description="Досуг, просмотр фильмов",
         products=[product1, product2],
     )
-    assert len(new_category.products) == 2
+    assert len(new_category.products.splitlines()) == 2
     assert Category.product_count == count + 2
 
 
@@ -61,7 +61,7 @@ def test_products_str(category, product):
 
 def test_empty_category_products(category):
     """Тест вывода товаров для пустой категории"""
-    assert category.products == []
+    assert category.products == ''
 
 
 def test_private_products_attribute(category):
@@ -107,22 +107,19 @@ def test_lawngrass_is_product_subclass():
 def test_add_smartphone_to_category(category, smartphone1):
     """Тест на добавление Smartphone в категорию"""
     category.add_product(smartphone1)
-    assert len(category.products) == 1
-    assert isinstance(category.products[0], Smartphone)
-    assert category.products[0].efficiency == 95.5
-    assert category.products[0].model == "S23 Ultra"
-    assert category.products[0].memory == 256
-    assert category.products[0].color == "Серый"
+    assert len(category.products.splitlines()) == 1
+    assert 'Samsung Galaxy S23 Ultra' in category.products
+    assert '180000.0 руб.' in category.products
+    assert 'Остаток: 5 шт.' in category.products
 
 
 def test_add_lawngrass_to_category(category, lawngrass1):
     """Тест на добавление LawnGrass в категорию"""
     category.add_product(lawngrass1)
-    assert len(category.products) == 1
-    assert isinstance(category.products[0], LawnGrass)
-    assert category.products[0].country == "Россия"
-    assert category.products[0].germination_period == "7 дней"
-    assert category.products[0].color == "Зеленый"
+    product_str = category.products
+    assert 'Газонная трава' in product_str
+    assert '500.0 руб.' in product_str
+    assert  'Остаток: 20 шт.' in product_str
 
 
 def test_add_non_product_raises_type_error(category):

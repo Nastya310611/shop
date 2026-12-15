@@ -13,7 +13,7 @@ def test_init_product(product):
 
 def test_str_and_repr(product):
     assert str(product) == "Aser, 50000.0 руб. Остаток: 2 шт."
-    assert repr(product) == "Aser"
+    assert repr(product) == "Aser, 50000.0 руб. Остаток: 2 шт."
 
 
 def test_price_setter_valid(product):

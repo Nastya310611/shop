@@ -36,7 +36,10 @@ class Category:
 
     @property
     def products(self):
-        return self.__products
+        result = ''
+        for product in self.__products:
+            result += f'{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n'
+        return result.strip()
 
     def __str__(self):
         total_quantity = 0

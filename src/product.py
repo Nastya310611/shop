@@ -18,7 +18,7 @@ class Product:
         return f"{self.name}, {self.__price} руб. Остаток: {self.quantity} шт."
 
     def __repr__(self):
-        return self.name
+        return str(self)
 
     def __eq__(self, other):
         if not isinstance(other, Product):

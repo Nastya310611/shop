@@ -10,15 +10,14 @@ def test_init_category(category):
     """Тестирование на корректность инициализации класса Category"""
     assert category.name == "Ноутбуки"
     assert category.description == "Ноутбуки для работы и игр"
-    assert category.products == ''
+    assert category.products == ""
 
 
 def test_category_count(category, product):
     """Проверка корректной работы подсчета категорий"""
     count = Category.category_count
     Category(
-        name="Телевизоры", description="Досуг, просмотр фильмов",
-        products=[product]
+        name="Телевизоры", description="Досуг, просмотр фильмов", products=[product]
     )
     assert Category.category_count == count + 1
 
@@ -27,12 +26,10 @@ def test_product_count(category):
     """Проверка что при создании категории счетчик товаров увеличивается"""
     count = Category.product_count
     product1 = Product(
-        name="LG", description="Высокая производительность",
-        price=35000.0, quantity=4
+        name="LG", description="Высокая производительность", price=35000.0, quantity=4
     )
     product2 = Product(
-        name="Samsung", description="Высокое качество",
-        price=60000.0, quantity=1
+        name="Samsung", description="Высокое качество", price=60000.0, quantity=1
     )
     new_category = Category(
         name="Телевизоры",
@@ -61,7 +58,7 @@ def test_products_str(category, product):
 
 def test_empty_category_products(category):
     """Тест вывода товаров для пустой категории"""
-    assert category.products == ''
+    assert category.products == ""
 
 
 def test_private_products_attribute(category):
@@ -108,18 +105,18 @@ def test_add_smartphone_to_category(category, smartphone1):
     """Тест на добавление Smartphone в категорию"""
     category.add_product(smartphone1)
     assert len(category.products.splitlines()) == 1
-    assert 'Samsung Galaxy S23 Ultra' in category.products
-    assert '180000.0 руб.' in category.products
-    assert 'Остаток: 5 шт.' in category.products
+    assert "Samsung Galaxy S23 Ultra" in category.products
+    assert "180000.0 руб." in category.products
+    assert "Остаток: 5 шт." in category.products
 
 
 def test_add_lawngrass_to_category(category, lawngrass1):
     """Тест на добавление LawnGrass в категорию"""
     category.add_product(lawngrass1)
     product_str = category.products
-    assert 'Газонная трава' in product_str
-    assert '500.0 руб.' in product_str
-    assert  'Остаток: 20 шт.' in product_str
+    assert "Газонная трава" in product_str
+    assert "500.0 руб." in product_str
+    assert "Остаток: 20 шт." in product_str
 
 
 def test_add_non_product_raises_type_error(category):

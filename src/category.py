@@ -21,18 +21,25 @@ class Category:
         Category.product_count += len(products)
 
     def add_product(self, product):
-        Category.product_count += 1
-        for existing_product in self.__products:
-            if existing_product.name == product.name:
-                existing_product.quantity += product.quantity
-                if product.price > existing_product.price:
-                    existing_product.price = product.price
-                return
-        self.__products.append(product)
+        if isinstance(product, Product):
+            Category.product_count += 1
+            for existing_product in self.__products:
+                if existing_product.name == product.name:
+                    existing_product.quantity += product.quantity
+                    if product.price > existing_product.price:
+                        existing_product.price = product.price
+                    return
+            self.__products.append(product)
+        else:
+            raise TypeError("В категорию можно "
+                            "добавлять только товары(Product)")
 
     @property
     def products(self):
-        return self.__products
+        result = ''
+        for product in self.__products:
+            result += f'{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n'
+        return result.strip()
 
     def __str__(self):
         total_quantity = 0

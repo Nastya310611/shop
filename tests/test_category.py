@@ -1,14 +1,16 @@
 import pytest
 
 from src.category import Category
+from src.lawngrass import LawnGrass
 from src.product import Product
+from src.smartfone import Smartphone
 
 
 def test_init_category(category):
     """Тестирование на корректность инициализации класса Category"""
     assert category.name == "Ноутбуки"
     assert category.description == "Ноутбуки для работы и игр"
-    assert category.products == []
+    assert category.products == ''
 
 
 def test_category_count(category, product):
@@ -37,7 +39,7 @@ def test_product_count(category):
         description="Досуг, просмотр фильмов",
         products=[product1, product2],
     )
-    assert len(new_category.products) == 2
+    assert len(new_category.products.splitlines()) == 2
     assert Category.product_count == count + 2
 
 
@@ -59,7 +61,7 @@ def test_products_str(category, product):
 
 def test_empty_category_products(category):
     """Тест вывода товаров для пустой категории"""
-    assert category.products == []
+    assert category.products == ''
 
 
 def test_private_products_attribute(category):
@@ -72,22 +74,55 @@ def test_new_product_found_price_higher(category, product):
     """Тест на проверку добавления продукта с одинаковым названием,
     но цена выше"""
     category.add_product(product)
-    new_product = Product('Aser', 'Игровой ноутбук', 60000.0, 3)
+    new_product = Product("Aser", "Игровой ноутбук", 60000.0, 3)
     category.add_product(new_product)
     assert len(category._Category__products) == 1
     merged_product = category._Category__products[0]
-    assert  merged_product.quantity == 5
-    assert  merged_product.price == 60000.0
+    assert merged_product.quantity == 5
+    assert merged_product.price == 60000.0
 
 
 def test_new_product_found_price_lower(category, product):
     """Тест на проверку добавления продукта с одинаковым названием,
     но цена выше"""
     category.add_product(product)
-    new_product = Product('Aser', 'Игровой ноутбук', 40000.0, 3)
+    new_product = Product("Aser", "Игровой ноутбук", 40000.0, 3)
     category.add_product(new_product)
     assert len(category._Category__products) == 1
     merged_product = category._Category__products[0]
-    assert  merged_product.quantity == 5
-    assert  merged_product.price == 50000.0
+    assert merged_product.quantity == 5
+    assert merged_product.price == 50000.0
 
+
+def test_smartphone_is_product_subclass():
+    """Проверка, является ли Smartphone наследником Product"""
+    assert issubclass(Smartphone, Product)
+
+
+def test_lawngrass_is_product_subclass():
+    """Проверка, является ли LawnGrass наследником Product"""
+    assert issubclass(LawnGrass, Product)
+
+
+def test_add_smartphone_to_category(category, smartphone1):
+    """Тест на добавление Smartphone в категорию"""
+    category.add_product(smartphone1)
+    assert len(category.products.splitlines()) == 1
+    assert 'Samsung Galaxy S23 Ultra' in category.products
+    assert '180000.0 руб.' in category.products
+    assert 'Остаток: 5 шт.' in category.products
+
+
+def test_add_lawngrass_to_category(category, lawngrass1):
+    """Тест на добавление LawnGrass в категорию"""
+    category.add_product(lawngrass1)
+    product_str = category.products
+    assert 'Газонная трава' in product_str
+    assert '500.0 руб.' in product_str
+    assert  'Остаток: 20 шт.' in product_str
+
+
+def test_add_non_product_raises_type_error(category):
+    """Тест на добавление не товара с вызовом TypeError"""
+    with pytest.raises(TypeError):
+        category.add_product("Note a product")

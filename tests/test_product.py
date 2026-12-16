@@ -1,3 +1,5 @@
+import pytest
+
 from src.product import Product
 
 
@@ -10,8 +12,8 @@ def test_init_product(product):
 
 
 def test_str_and_repr(product):
-    assert str(product) == 'Aser, 50000.0 руб. Остаток: 2 шт.'
-    assert repr(product) == 'Aser'
+    assert str(product) == "Aser, 50000.0 руб. Остаток: 2 шт."
+    assert repr(product) == "Aser, 50000.0 руб. Остаток: 2 шт."
 
 
 def test_price_setter_valid(product):
@@ -38,15 +40,43 @@ def test_product_eq(product):
 
 def test_product_eq_different_type(product):
     """Тест на сравнение двух товаров, случай неравенства"""
-    assert product != 'Не продукт'
+    assert product != "Не продукт"
     assert product != 123
 
 
 def test_new_product_no_list(product):
-    assert product.name == 'Aser'
+    assert product.name == "Aser"
     assert product.quantity == 2
 
 
 def test_add(product, product_2):
     result = product + product_2
     assert result == 220000
+
+
+def test_add_two_products(smartphone1, smartphone2):
+    """Тест сложения двух Smartphone"""
+    assert smartphone1 + smartphone2 == 180000.0 * 5 + 210000.0 * 8
+
+
+def test_add_two_lawngrass(lawngrass1, lawngrass2):
+    """Тест на сложение двух LawnGrass"""
+    assert lawngrass1 + lawngrass2 == 500.0 * 20 + 450.0 * 15
+
+
+def test_add_smartphone_and_lawngrass_raises(smartphone1, lawngrass1):
+    """Тест на сложение двух разных категорий"""
+    with pytest.raises(TypeError):
+        smartphone1 + lawngrass1
+
+
+def test_add_product_and_smartphone_raises(product, smartphone1):
+    """Тест на сложение product и smartphone"""
+    with pytest.raises(TypeError):
+        product + smartphone1
+
+
+def test_add_product_and_lawngrass_raises(product, lawngrass1):
+    """Тест на сложение product и smartphone"""
+    with pytest.raises(TypeError):
+        product + lawngrass1

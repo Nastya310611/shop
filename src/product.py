@@ -15,10 +15,10 @@ class Product:
         self.quantity = quantity
 
     def __str__(self):
-        return f'{self.name}, {self.__price} руб. Остаток: {self.quantity} шт.'
+        return f"{self.name}, {self.__price} руб. Остаток: {self.quantity} шт."
 
     def __repr__(self):
-        return self.name
+        return str(self)
 
     def __eq__(self, other):
         if not isinstance(other, Product):
@@ -31,16 +31,18 @@ class Product:
         )
 
     def __add__(self, other):
-        return self.__price * self.quantity + other.price * other.quantity
-
+        if type(self) is type(other):
+            return self.__price * self.quantity + other.price * other.quantity
+        else:
+            raise TypeError("Складывать можно только товары одного класса")
 
     @classmethod
     def new_product(cls, product_data: dict):
         """Класс-метод для создания товара из словаря"""
-        name = product_data.get('name')
-        description = product_data.get('description')
-        price = product_data.get('price')
-        quantity = product_data.get('quantity')
+        name = product_data.get("name")
+        description = product_data.get("description")
+        price = product_data.get("price")
+        quantity = product_data.get("quantity")
         return cls(name, description, price, quantity)
 
     @property

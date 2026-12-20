@@ -43,7 +43,7 @@ class Category:
 
     @property
     def products(self):
-        result = ""
+        result = ''
         for product in self.__products:
             result += (
                 f"{product.name}, "

@@ -25,6 +25,12 @@ def product_2():
 
 
 @pytest.fixture
+def product_3():
+    """Фикстура для класса Product с продуктом с количеством 0"""
+    return ("HP", "Стандартный ноутбук", 70000.0, 0)
+
+
+@pytest.fixture
 def smartphone1():
     """Фикстура для создания класса Smartphone"""
     return Smartphone(

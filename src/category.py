@@ -31,14 +31,13 @@ class Category:
                     return
             self.__products.append(product)
         else:
-            raise TypeError("В категорию можно "
-                            "добавлять только товары(Product)")
+            raise TypeError("В категорию можно " "добавлять только товары(Product)")
 
     @property
     def products(self):
-        result = ''
+        result = ""
         for product in self.__products:
-            result += f'{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n'
+            result += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
         return result.strip()
 
     def __str__(self):

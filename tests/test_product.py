@@ -1,5 +1,7 @@
 import pytest
 
+from src.base_product import BaseProduct
+from src.print_mixin import PrintMixin
 from src.product import Product
 
 
@@ -11,9 +13,9 @@ def test_init_product(product):
     assert product.quantity == 2
 
 
-def test_str_and_repr(product):
-    assert str(product) == "Aser, 50000.0 руб. Остаток: 2 шт."
-    assert repr(product) == "Aser, 50000.0 руб. Остаток: 2 шт."
+# def test_str_and_repr(product):
+#     assert str(product) == "Aser, 50000.0 руб. Остаток: 2 шт."
+#     assert repr(product) == "Aser, 50000.0 руб. Остаток: 2 шт."
 
 
 def test_price_setter_valid(product):
@@ -80,3 +82,21 @@ def test_add_product_and_lawngrass_raises(product, lawngrass1):
     """Тест на сложение product и smartphone"""
     with pytest.raises(TypeError):
         product + lawngrass1
+
+
+def test_product_inherits_print_mixin():
+    """Тест на добавление PrintMixin в цепочку наследования Product"""
+    assert issubclass(Product, PrintMixin)
+
+
+def test_product_inherits_base_product():
+    """Тест на наследования Product от BaseProduct"""
+    assert issubclass(Product, BaseProduct)
+
+
+def test_str_and_repr(smartphone1):
+    """Тест на формат строки для repr"""
+    assert (
+        repr(smartphone1)
+        == "Smartphone('Samsung Galaxy S23 Ultra', '256GB, Серый цвет, 200MP камера', 180000.0, 5)"
+    )

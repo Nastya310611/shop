@@ -1,3 +1,5 @@
+from itertools import product
+
 from src.product import Product
 
 
@@ -33,6 +35,14 @@ class Category:
         else:
             raise TypeError("В категорию можно "
                             "добавлять только товары(Product)")
+
+
+    def middle_price(self):
+        try:
+            return sum(product.price for product in self.__products) / len(self.__products)
+        except ZeroDivisionError:
+            return 0
+
 
     @property
     def products(self):

@@ -6,8 +6,7 @@ class Product:
     price: float
     quantity: int
 
-    def __init__(self, name: str, description: str,
-                 price: float, quantity: int):
+    def __init__(self, name: str, description: str, price: float, quantity: int):
         """Метод для инициализации экземпляра класса Product"""
         self.name = name
         self.description = description
@@ -15,7 +14,7 @@ class Product:
         if quantity > 0:
             self.quantity = quantity
         else:
-            raise ValueError('Товар с нулевым количеством не может быть добавлен')
+            raise ValueError("Товар с нулевым количеством не может быть добавлен")
 
     def __str__(self):
         return f"{self.name}, {self.__price} руб. Остаток: {self.quantity} шт."

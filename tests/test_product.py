@@ -80,3 +80,9 @@ def test_add_product_and_lawngrass_raises(product, lawngrass1):
     """Тест на сложение product и smartphone"""
     with pytest.raises(TypeError):
         product + lawngrass1
+
+
+def test_add_product_with_0_quantity(capsys, product_3):
+    """Тест на добавление продукта в количестве 0"""
+    with pytest.raises(ValueError):
+        Product(*product_3)

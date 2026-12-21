@@ -1,4 +1,8 @@
-class Product:
+from src.base_product import BaseProduct
+from src.print_mixin import PrintMixin
+
+
+class Product(BaseProduct, PrintMixin):
     """Класс для отображения продуктов"""
 
     name: str
@@ -15,12 +19,13 @@ class Product:
             self.quantity = quantity
         else:
             raise ValueError("Товар с нулевым количеством не может быть добавлен")
+        super().__init__()
 
     def __str__(self):
         return f"{self.name}, {self.__price} руб. Остаток: {self.quantity} шт."
 
-    def __repr__(self):
-        return str(self)
+    # def __repr__(self):
+    #     return str(self)
 
     def __eq__(self, other):
         if not isinstance(other, Product):

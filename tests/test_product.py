@@ -1,5 +1,7 @@
 import pytest
 
+from src.base_product import BaseProduct
+from src.print_mixin import PrintMixin
 from src.product import Product
 
 
@@ -80,6 +82,16 @@ def test_add_product_and_lawngrass_raises(product, lawngrass1):
     """Тест на сложение product и smartphone"""
     with pytest.raises(TypeError):
         product + lawngrass1
+
+
+def test_product_inherits_prints_print_mixin():
+    """Тест на добавление PrintMixin в цепочку наследования Product"""
+    assert issubclass(Product, PrintMixin)
+
+
+def test_product_inherits_base_product():
+    """Тест на наследование Product от BaseProduct"""
+    assert issubclass(Product, BaseProduct)
 
 
 def test_add_product_with_0_quantity(capsys, product_3):

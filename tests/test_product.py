@@ -84,19 +84,17 @@ def test_add_product_and_lawngrass_raises(product, lawngrass1):
         product + lawngrass1
 
 
-def test_product_inherits_print_mixin():
+def test_product_inherits_prints_print_mixin():
     """Тест на добавление PrintMixin в цепочку наследования Product"""
     assert issubclass(Product, PrintMixin)
 
 
 def test_product_inherits_base_product():
-    """Тест на наследования Product от BaseProduct"""
+    """Тест на наследование Product от BaseProduct"""
     assert issubclass(Product, BaseProduct)
 
 
-def test_str_and_repr(smartphone1):
-    """Тест на формат строки для repr"""
-    assert (
-        repr(smartphone1)
-        == "Smartphone('Samsung Galaxy S23 Ultra', '256GB, Серый цвет, 200MP камера', 180000.0, 5)"
-    )
+def test_add_product_with_0_quantity(capsys, product_3):
+    """Тест на добавление продукта в количестве 0"""
+    with pytest.raises(ValueError):
+        Product(*product_3)

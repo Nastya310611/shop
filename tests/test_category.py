@@ -123,3 +123,23 @@ def test_add_non_product_raises_type_error(category):
     """Тест на добавление не товара с вызовом TypeError"""
     with pytest.raises(TypeError):
         category.add_product("Note a product")
+
+
+def test_middle_price_zero_division():
+    """ "Тест на отсутствие товаров (деление на 0)"""
+    category = Category(
+        name="Пустая категория",
+        description="Товаров нет",
+        products=[],
+    )
+    assert category.middle_price() == 0
+
+
+def test_middle_price(product, product_2, product_3):
+    """ "Тест на вычисление средней стоимости товаров"""
+    category = Category(
+        name="Ноутбуки",
+        description="Ноутбуки для работы и игр",
+        products=[product, product_2],
+    )
+    assert category.middle_price() == 45000
